@@ -5,10 +5,11 @@
  * Usage: node scripts/fix-imported-database.js
  */
 
+/** @typedef {import('knex').Knex} Knex */
+
 const fs = require('fs');
 const path = require('path');
 const knex = require('knex');
-
 const envPath = path.join(__dirname, '..', '.env');
 if (fs.existsSync(envPath)) {
   for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
@@ -27,6 +28,7 @@ if (fs.existsSync(envPath)) {
 
 const MIGRATION_NAME = 'core::5.0.0-discard-drafts';
 
+/** @returns {Knex} */
 function createDb() {
   return knex({
     client: process.env.DATABASE_CLIENT || 'postgres',
@@ -44,6 +46,10 @@ function createDb() {
   });
 }
 
+/**
+ * @param {Knex} db
+ * @param {string} table
+ */
 async function ensurePrimaryKey(db, table) {
   const hasTable = await db.schema.hasTable(table);
   if (!hasTable) return;
@@ -59,6 +65,13 @@ async function ensurePrimaryKey(db, table) {
   await db.raw(`ALTER TABLE "${table}" ADD CONSTRAINT "${table}_pkey" PRIMARY KEY (id)`);
 }
 
+/**
+ * @param {Knex} db
+ * @param {string} childTable
+ * @param {string} parentTable
+ * @param {string} [fkColumn]
+ * @returns {Promise<number>}
+ */
 async function deleteOrphans(db, childTable, parentTable, fkColumn = 'entity_id') {
   const hasChild = await db.schema.hasTable(childTable);
   const hasParent = await db.schema.hasTable(parentTable);
@@ -103,7 +116,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err.message || err);
+main().catch((/** @type {unknown} */ err) => {
+  console.error(err instanceof Error ? err.message : err);
   process.exit(1);
 });
