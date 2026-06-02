@@ -30,6 +30,16 @@
       "type": "richtext",
       "required": true
     },
+    "audience": {
+      "type": "enumeration",
+      "default": "public",
+      "enum": [
+        "facility_manager",
+        "operator",
+        "public",
+        "all"
+      ]
+    },
     "blogHeading": {
       "type": "string"
     },

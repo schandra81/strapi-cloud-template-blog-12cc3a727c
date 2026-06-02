@@ -551,6 +551,10 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    audience: Schema.Attribute.Enumeration<
+      ['facility_manager', 'operator', 'public', 'all']
+    > &
+      Schema.Attribute.DefaultTo<'public'>;
     author: Schema.Attribute.Relation<'manyToOne', 'api::author.author'>;
     blogHeading: Schema.Attribute.String;
     blogPoints: Schema.Attribute.Component<'blog.points-section', false>;
