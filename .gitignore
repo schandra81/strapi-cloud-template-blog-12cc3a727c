@@ -129,3 +129,7 @@ dist
 build
 .strapi-updater.json
 .strapi-cloud.json
+# Generated blog SEO content bundles (real content lives in the DB)
+scripts/seo-update/all/
+scripts/seo-update/pilot/
+scripts/seo-update/cashless-body.md
