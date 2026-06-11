@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_blocks_calculators",
+  "info": {
+    "displayName": "Calculator",
+    "icon": "calculator",
+    "description": "Interactive calculator block (ROI / commission / energy / micro-market sizing)"
+  },
+  "options": {},
+  "attributes": {
+    "calcType": {
+      "type": "enumeration",
+      "enum": ["roi", "commission", "energy", "micro-market"],
+      "required": true,
+      "default": "roi"
+    },
+    "heading": { "type": "string" },
+    "intro": { "type": "text" }
+  }
+}

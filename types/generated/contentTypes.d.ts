@@ -582,6 +582,7 @@ export interface ApiBlogPostBlogPost extends Struct.CollectionTypeSchema {
         'blocks.landing-locations-grid',
         'blocks.landing-stats-strip',
         'blocks.landing-why-choose-us',
+        'blocks.calculator',
       ]
     >;
     createdAt: Schema.Attribute.DateTime;
@@ -944,6 +945,48 @@ export interface ApiLandingPageLandingPage extends Struct.SingleTypeSchema {
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiLeadCaptureLeadCapture extends Struct.CollectionTypeSchema {
+  collectionName: 'lead_captures';
+  info: {
+    description: 'Gated-download leads + one-time download tokens for resource guides';
+    displayName: 'Lead Capture';
+    pluralName: 'lead-captures';
+    singularName: 'lead-capture';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    assetSlug: Schema.Attribute.String & Schema.Attribute.Required;
+    assetType: Schema.Attribute.String;
+    category: Schema.Attribute.Enumeration<
+      ['facility-manager', 'vending-operator']
+    > &
+      Schema.Attribute.DefaultTo<'facility-manager'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    downloaded: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    downloadedAt: Schema.Attribute.DateTime;
+    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::lead-capture.lead-capture'
+    > &
+      Schema.Attribute.Private;
+    mobile: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sourceUrl: Schema.Attribute.String;
+    token: Schema.Attribute.String & Schema.Attribute.Private;
+    tokenExpiresAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1516,6 +1559,7 @@ declare module '@strapi/strapi' {
       'api::global.global': ApiGlobalGlobal;
       'api::industry.industry': ApiIndustryIndustry;
       'api::landing-page.landing-page': ApiLandingPageLandingPage;
+      'api::lead-capture.lead-capture': ApiLeadCaptureLeadCapture;
       'api::operator-page.operator-page': ApiOperatorPageOperatorPage;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

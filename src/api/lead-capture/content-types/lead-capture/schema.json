@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lead_captures",
+  "info": {
+    "singularName": "lead-capture",
+    "pluralName": "lead-captures",
+    "displayName": "Lead Capture",
+    "description": "Gated-download leads + one-time download tokens for resource guides"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "email": { "type": "email", "required": true },
+    "mobile": { "type": "string" },
+    "category": {
+      "type": "enumeration",
+      "enum": ["facility-manager", "vending-operator"],
+      "default": "facility-manager"
+    },
+    "assetSlug": { "type": "string", "required": true },
+    "assetType": { "type": "string" },
+    "sourceUrl": { "type": "string" },
+    "token": { "type": "string", "private": true },
+    "tokenExpiresAt": { "type": "datetime" },
+    "downloaded": { "type": "boolean", "default": false },
+    "downloadedAt": { "type": "datetime" }
+  }
+}
