@@ -106,7 +106,8 @@
         "blocks.landing-lead-form-showcase",
         "blocks.landing-locations-grid",
         "blocks.landing-stats-strip",
-        "blocks.landing-why-choose-us"
+        "blocks.landing-why-choose-us",
+        "blocks.calculator"
       ]
     }
   }

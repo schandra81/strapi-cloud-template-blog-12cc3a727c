@@ -133,3 +133,9 @@ build
 scripts/seo-update/all/
 scripts/seo-update/pilot/
 scripts/seo-update/cashless-body.md
+
+# Gated-download guide files (served only via tokenized endpoint)
+private-uploads/
+
+# Throwaway DB diagnostic (contains hardcoded connection creds — never commit)
+scripts/seo-update/diag-conn.js

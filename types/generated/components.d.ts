@@ -1,5 +1,23 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface BlocksCalculator extends Struct.ComponentSchema {
+  collectionName: 'components_blocks_calculators';
+  info: {
+    description: 'Interactive calculator block (ROI / commission / energy / micro-market sizing)';
+    displayName: 'Calculator';
+    icon: 'calculator';
+  };
+  attributes: {
+    calcType: Schema.Attribute.Enumeration<
+      ['roi', 'commission', 'energy', 'micro-market']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'roi'>;
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+  };
+}
+
 export interface BlocksCta extends Struct.ComponentSchema {
   collectionName: 'components_blocks_ctas';
   info: {
@@ -652,6 +670,7 @@ export interface SharedTestimonial extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'blocks.calculator': BlocksCalculator;
       'blocks.cta': BlocksCta;
       'blocks.email-notification': BlocksEmailNotification;
       'blocks.faq': BlocksFaq;
